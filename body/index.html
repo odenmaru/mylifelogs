@@ -113,10 +113,56 @@
             <input type="number" id="fat" step="0.1" placeholder="00.0" required>
         </div>
 
-        <button type="submit" class="submit-btn">記録を送信</button>
+        <button type="submit" class="submit-btn" id="submitBtn">記録を送信</button>
 
     </form>
 </div>
+
+<script>
+    // 1. 先ほどデプロイしたGASのウェブアプリURLをここに貼り付けてください
+    const url = "https://script.google.com/macros/s/AKfycbwmuxtNbXimbjD5Iq0Jk62ApHEfkrt3oUofY0h_R5tMZgh6QfyNB09sWQMQNqFreobu/exec";
+
+    document.getElementById('bodyLogForm').addEventListener('submit', function(e) {
+        e.preventDefault(); // 画面がリロードされるのを防ぐ
+
+        const submitBtn = document.getElementById('submitBtn');
+        submitBtn.textContent = '送信中...';
+        submitBtn.disabled = true;
+
+        // 画面に入力された値を取得
+        const weightValue = document.getElementById('weight').value;
+        const fatValue = document.getElementById('fat').value;
+
+        // 送るデータを作成
+        const data = {
+            weight: weightValue,
+            fat: fatValue
+        };
+
+        // GASへデータを送信（fetch）
+        fetch(url, {
+            method: 'POST',
+            mode: 'no-cors', // 異なるドメイン間での通信を許可
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        })
+        .then(() => {
+            alert('送信が完了しました！');
+            // 入力欄を空っぽにする
+            document.getElementById('weight').value = '';
+            document.getElementById('fat').value = '';
+        })
+        .catch((error) => {
+            alert('エラーが発生しました: ' + error);
+        })
+        .finally(() => {
+            submitBtn.textContent = '記録を送信';
+            submitBtn.disabled = false;
+        });
+    });
+</script>
 
 </body>
 </html>
