@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>BODY LOG</title>
+    <style>
+        /* 全体の背景：無駄を省いたプレーンなライトグレー */
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            margin: 0;
+            padding: 40px 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+        }
+
+        /* フォームのコンテナ（細い枠線とわずかな影でミニマルに） */
+        .form-container {
+            width: 100%;
+            max-width: 400px;
+            background: #ffffff;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            border: 1px solid #e2e8f0;
+        }
+
+        /* タイトル：大好きな水色をアクセントに */
+        h1 {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-align: center;
+            margin-bottom: 32px;
+            color: #0ea5e9; /* 清潔感のある水色 */
+        }
+
+        /* 入力エリアの間隔 */
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        /* ラベル：細く、薄めのグレーでスタイリッシュに */
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            color: #64748b;
+            margin-bottom: 8px;
+            letter-spacing: 0.04em;
+        }
+
+        /* 入力欄：枠線を極限まで細く */
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 16px; /* スマホでズームされないためのサイズ */
+            background-color: #f8fafc;
+            color: #1e293b;
+            box-sizing: border-box;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        /* 入力時に水色の細い枠線に切り替わる */
+        input:focus {
+            border-color: #38bdf8;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+        }
+
+        /* ボタン：無駄のない水色のソリッドデザイン */
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: #0ea5e9;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            margin-top: 12px;
+        }
+
+        .submit-btn:hover {
+            background-color: #0284c7;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h1>BODY LOG</h1>
+    <form id="bodyLogForm">
+
+        <div class="form-group">
+            <label for="weight">体重 (kg)</label>
+            <input type="number" id="weight" step="0.1" placeholder="00.0" required>
+        </div>
+
+        <div class="form-group">
+            <label for="fat">体脂肪率 (%)</label>
+            <input type="number" id="fat" step="0.1" placeholder="00.0" required>
+        </div>
+
+        <button type="submit" class="submit-btn">記録を送信</button>
+
+    </form>
+</div>
+
+</body>
+</html>
